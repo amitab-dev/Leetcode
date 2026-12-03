@@ -181,4 +181,25 @@ public class Solutions {
         }
         return ans;
     }
+
+    public int maxArea(int[] height) {
+        int best = 0;
+        int i = 0;
+        int j = height.length - 1;
+        while (i < j) {
+            int len = Math.min(height[i], height[j]);
+            int breadth = j-i;
+            int area = len * breadth;
+
+            best = Math.max(area, best);
+
+            if (height[i] <= height[j]) {
+                i++;
+            } else {
+                j--;
+            }
+        }
+
+        return best;
+    }
 }
